@@ -260,6 +260,10 @@ class Order(models.Model):
     contact = models.ForeignKey(
         Contact, on_delete=models.SET_NULL, null=True, blank=True, verbose_name="Адрес"
     )
+    delivery_address = models.TextField("Адрес при оформлении", blank=True)
+    contact_phone = models.CharField(
+        "Телефон при оформлении", max_length=20, blank=True
+    )
 
     class Meta:
         ordering = ("-dt",)
@@ -298,6 +302,10 @@ class OrderItem(models.Model):
     )
     quantity = models.PositiveIntegerField("Количество")
     price = models.DecimalField("Цена в заказе", max_digits=12, decimal_places=2)
+    product_name = models.CharField(
+        "Название при оформлении", max_length=255, blank=True
+    )
+    shop_name = models.CharField("Магазин при оформлении", max_length=120, blank=True)
 
     class Meta:
         verbose_name = "Позиция заказа"
@@ -348,3 +356,15 @@ class ConfirmEmailToken(models.Model):
 
     def __str__(self):
         return f"Подтверждение email для {self.user}"
+
+
+class OrderEmail(models.Model):
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="emails")
+    recipient = models.EmailField("Получатель")
+    subject = models.CharField("Тема", max_length=255)
+    body = models.TextField("Текст")
+    sent_at = models.DateTimeField("Отправлено", null=True, blank=True)
+
+    class Meta:
+        verbose_name = "Письмо по заказу"
+        verbose_name_plural = "Письма по заказам"
