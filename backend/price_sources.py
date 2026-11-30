@@ -61,7 +61,7 @@ def download_price_list(url):
     for _ in range(4):
         address = public_address(url)
         parsed = urlsplit(url)
-        # Соединяемся с проверенным IP, сертификат проверяем для исходного домена.
+        # Соединение устанавливается с проверенным IP, сертификат проверяется для исходного домена.
         with requests.Session() as session:
             session.trust_env = False
             session.mount(parsed.scheme + "://", PriceAdapter(url, address))

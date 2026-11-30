@@ -62,8 +62,8 @@ def check_available(offer, quantity):
 def change_basket(user, rows, *, editing=False):
     User.objects.select_for_update().get(pk=user.pk)
     basket, _ = Order.objects.get_or_create(user=user, status=Order.Status.BASKET)
-    current = {item.pk: item for item in basket.items.all()}
     if editing:
+        current = {item.pk: item for item in basket.items.all()}
         if any(row["id"] not in current for row in rows):
             raise ValidationError("Позиция не найдена в вашей корзине")
         offer_ids = [current[row["id"]].product_info_id for row in rows]
